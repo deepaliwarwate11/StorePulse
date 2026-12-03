@@ -7,6 +7,7 @@ import Input from '../../components/common/Input';
 import Select from '../../components/common/Select';
 import Button from '../../components/common/Button';
 import RoleBadge from '../../components/common/RoleBadge';
+import RoleAvatar from '../../components/common/RoleAvatar';
 import { adminService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
 import { useDebounce } from '../../hooks/useDebounce';
@@ -85,7 +86,17 @@ export default function ManageUsersPage() {
   };
 
   const columns = [
-    { key: 'name', label: 'Name', sortable: true },
+    {
+      key: 'name',
+      label: 'Name',
+      sortable: true,
+      render: (row) => (
+        <div className="flex items-center gap-2.5">
+          <RoleAvatar role={row.role} size="xs" />
+          <span className="font-medium text-ink">{row.name}</span>
+        </div>
+      ),
+    },
     { key: 'email', label: 'Email', sortable: true },
     {
       key: 'address',
@@ -115,13 +126,23 @@ export default function ManageUsersPage() {
     },
   ];
 
+  const activeFilterCount =
+    [filters.name, filters.email, filters.address, filters.role].filter((v) => v.trim()).length;
+
   return (
     <DashboardLayout title="Manage Users">
       <div className="space-y-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-sm text-muted">
-            Search, filter, sort, and inspect all registered platform accounts.
-          </p>
+          <div className="flex items-center gap-2.5">
+            <p className="text-sm text-muted">
+              Search, filter, sort, and inspect all registered platform accounts.
+            </p>
+            {activeFilterCount > 0 && (
+              <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                {activeFilterCount} active {activeFilterCount === 1 ? 'filter' : 'filters'}
+              </span>
+            )}
+          </div>
           <Link to="/admin/users/new">
             <Button>
               <UserPlus className="h-4 w-4" />
@@ -131,7 +152,7 @@ export default function ManageUsersPage() {
         </div>
 
         {/* Filter Controls */}
-        <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+        <div className="glass-light rounded-xl p-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Input
               name="filter-name"

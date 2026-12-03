@@ -93,12 +93,15 @@ export default function AddStorePage() {
   return (
     <DashboardLayout title="Add Store">
       <div className="mx-auto max-w-2xl">
-        <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-navy">Register New Store</h2>
-          <p className="mt-1 text-sm text-muted">
-            Each store is assigned to one eligible Store Owner account that does not already manage
-            a store.
-          </p>
+        <div className="glass-light overflow-hidden rounded-xl">
+          <div className="border-b border-border/80 bg-sand/60 px-6 py-4">
+            <h2 className="text-base font-semibold text-navy">Register New Store</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Each store is assigned to one eligible Store Owner account that does not already
+              manage a store.
+            </p>
+          </div>
+          <div className="p-6">
 
           {loadingOwners ? (
             <LoadingSpinner label="Checking available store owners..." />
@@ -139,8 +142,8 @@ export default function AddStorePage() {
                 <Input
                   name="name"
                   label="Store Name"
-                  placeholder="Enter store name (20-60 characters)"
-                  hint="Must be between 20 and 60 characters."
+                  placeholder="Enter store name (20–60 characters)"
+                  hint={`${form.name.trim().length}/60 characters (minimum 20 required)`}
                   value={form.name}
                   onChange={handleChange('name')}
                   error={errors.name}
@@ -203,6 +206,7 @@ export default function AddStorePage() {
               </form>
             </>
           )}
+          </div>
         </div>
       </div>
     </DashboardLayout>

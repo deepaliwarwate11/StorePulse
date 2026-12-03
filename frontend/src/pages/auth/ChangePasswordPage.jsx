@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import PasswordInput from '../../components/common/PasswordInput';
+import PasswordRequirements from '../../components/forms/PasswordRequirements';
 import Button from '../../components/common/Button';
 import { authService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
@@ -52,7 +53,10 @@ export default function ChangePasswordPage() {
       await authService.changePassword(form);
       setForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
       setErrors({});
-      showToast('Password updated successfully. Previous sessions have been invalidated.', 'success');
+      showToast(
+        'Password updated successfully. Previous sessions have been invalidated.',
+        'success'
+      );
     } catch (err) {
       const parsed = extractApiError(err, 'Unable to update password.');
       setFormError(parsed.message);
@@ -67,62 +71,68 @@ export default function ChangePasswordPage() {
   return (
     <DashboardLayout title="Change Password">
       <div className="mx-auto max-w-lg">
-        <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-navy">Update Account Password</h2>
-          <p className="mt-1 text-sm text-muted">
-            Changing your password automatically invalidates all previously issued session tokens.
-          </p>
+        <div className="glass-light overflow-hidden rounded-xl">
+          <div className="border-b border-border/80 bg-sand/60 px-6 py-4">
+            <h2 className="text-base font-semibold text-navy">Update Account Password</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Changing your password automatically invalidates all previously issued session tokens.
+            </p>
+          </div>
 
-          {formError && (
-            <div
-              className="mt-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger"
-              role="alert"
-            >
-              {formError}
-            </div>
-          )}
+          <div className="p-6">
+            {formError && (
+              <div
+                className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger"
+                role="alert"
+              >
+                {formError}
+              </div>
+            )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
-            <PasswordInput
-              name="currentPassword"
-              label="Current Password"
-              placeholder="Enter your current password"
-              value={form.currentPassword}
-              onChange={handleChange('currentPassword')}
-              error={errors.currentPassword}
-              autoComplete="current-password"
-              required
-            />
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <PasswordInput
+                name="currentPassword"
+                label="Current Password"
+                placeholder="Enter your current password"
+                value={form.currentPassword}
+                onChange={handleChange('currentPassword')}
+                error={errors.currentPassword}
+                autoComplete="current-password"
+                required
+              />
 
-            <PasswordInput
-              name="newPassword"
-              label="New Password"
-              placeholder="Enter your new password"
-              hint="8-16 characters, including at least 1 uppercase letter and 1 special character."
-              value={form.newPassword}
-              onChange={handleChange('newPassword')}
-              error={errors.newPassword}
-              autoComplete="new-password"
-              required
-            />
+              <div>
+                <PasswordInput
+                  name="newPassword"
+                  label="New Password"
+                  placeholder="Enter your new password"
+                  value={form.newPassword}
+                  onChange={handleChange('newPassword')}
+                  error={errors.newPassword}
+                  autoComplete="new-password"
+                  required
+                />
+                <PasswordRequirements password={form.newPassword} />
+              </div>
 
-            <PasswordInput
-              name="confirmNewPassword"
-              label="Confirm New Password"
-              placeholder="Re-enter your new password"
-              value={form.confirmNewPassword}
-              onChange={handleChange('confirmNewPassword')}
-              error={errors.confirmNewPassword}
-              autoComplete="new-password"
-              required
-            />
+              <PasswordInput
+                name="confirmNewPassword"
+                label="Confirm New Password"
+                placeholder="Re-enter your new password"
+                value={form.confirmNewPassword}
+                onChange={handleChange('confirmNewPassword')}
+                error={errors.confirmNewPassword}
+                autoComplete="new-password"
+                required
+              />
 
-            <div className="pt-2">
-              <Button type="submit" loading={submitting}>
-                {submitting ? 'Updating Password...' : 'Update Password'}
-              </Button>
-            </div>
-          </form>
+              <div className="pt-2">
+                <Button type="submit" loading={submitting}>
+                  {submitting ? 'Updating Password...' : 'Update Password'}
+                </Button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </DashboardLayout>

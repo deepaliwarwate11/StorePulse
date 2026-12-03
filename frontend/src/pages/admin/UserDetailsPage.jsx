@@ -5,6 +5,7 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ErrorState from '../../components/common/ErrorState';
 import RoleBadge from '../../components/common/RoleBadge';
+import RoleAvatar from '../../components/common/RoleAvatar';
 import { adminService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
 import { formatDateTime, formatRating } from '../../utils/validators';
@@ -49,21 +50,26 @@ export default function UserDetailsPage() {
           <ErrorState message={error} onRetry={fetchUser} />
         ) : user ? (
           <div className="space-y-5">
-            <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
-                <div>
-                  <h2 className="text-lg font-bold text-navy">{user.name}</h2>
-                  <p className="text-sm text-muted">{user.email}</p>
+            <div className="glass-light overflow-hidden rounded-xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-sand/60 px-6 py-4">
+                <div className="flex items-center gap-3.5">
+                  <RoleAvatar role={user.role} size="lg" />
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                      Account Profile
+                    </p>
+                    <h2 className="mt-0.5 text-lg font-bold text-navy">{user.name}</h2>
+                  </div>
                 </div>
                 <RoleBadge role={user.role} />
               </div>
 
-              <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                     Full Name
                   </dt>
-                  <dd className="mt-1 text-sm text-ink">{user.name}</dd>
+                  <dd className="mt-1 text-sm font-medium text-ink">{user.name}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
@@ -87,25 +93,27 @@ export default function UserDetailsPage() {
             </div>
 
             {user.role === 'STORE_OWNER' && (
-              <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-                <div className="flex items-center gap-2 border-b border-border pb-3">
-                  <Store className="h-5 w-5 text-primary" />
-                  <h3 className="text-base font-semibold text-navy">Assigned Store Information</h3>
+              <div className="glass-light overflow-hidden rounded-xl">
+                <div className="flex items-center gap-2 border-b border-border bg-sand/60 px-6 py-4">
+                  <Store className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-navy">
+                    Assigned Store Information
+                  </h3>
                 </div>
 
                 {user.store ? (
-                  <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <dl className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-3">
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                         Assigned Store Name
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-ink">{user.store.name}</dd>
+                      <dd className="mt-1 text-sm font-semibold text-ink">{user.store.name}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                         Store Average Rating
                       </dt>
-                      <dd className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
+                      <dd className="tabular-nums mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
                         <Star className="h-4 w-4 fill-star text-star" />
                         <span>{formatRating(user.store.averageRating)}</span>
                       </dd>
@@ -114,13 +122,13 @@ export default function UserDetailsPage() {
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                         Total Ratings Received
                       </dt>
-                      <dd className="mt-1 text-sm font-semibold text-ink">
+                      <dd className="tabular-nums mt-1 text-sm font-semibold text-ink">
                         {user.store.totalRatings}
                       </dd>
                     </div>
                   </dl>
                 ) : (
-                  <p className="mt-4 text-sm text-muted">
+                  <p className="p-6 text-sm text-muted">
                     This store owner has not been assigned to a store yet.{' '}
                     <Link to="/admin/stores/new" className="font-medium text-primary hover:underline">
                       Assign a store

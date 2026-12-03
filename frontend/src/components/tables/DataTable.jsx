@@ -21,7 +21,7 @@ export default function DataTable({
 }) {
   if (loading) {
     return (
-      <div className="rounded-lg border border-border bg-white">
+      <div className="glass-light rounded-xl">
         <LoadingSpinner label="Loading table data..." />
       </div>
     );
@@ -38,13 +38,13 @@ export default function DataTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
+    <div className="glass-light overflow-hidden rounded-xl">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-border text-left text-sm">
-          <thead className="bg-slate-50">
+        <table className="min-w-full divide-y divide-border/80 text-left text-sm">
+          <thead className="border-b border-border/80 bg-sand/70">
             <tr>
               {columns.map((col) => (
-                <th key={col.key} scope="col" className="whitespace-nowrap px-4 py-3">
+                <th key={col.key} scope="col" className="whitespace-nowrap px-5 py-3.5">
                   {col.sortable ? (
                     <SortableHeader
                       label={col.label}
@@ -62,11 +62,14 @@ export default function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border bg-white">
+          <tbody className="divide-y divide-border/70 bg-surface/85">
             {rows.map((row, index) => (
-              <tr key={row.id || index} className="hover:bg-slate-50/70">
+              <tr
+                key={row.id || index}
+                className="transition-all duration-150 hover:bg-sand/55 hover:shadow-[inset_3px_0_0_#7C1D36]"
+              >
                 {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-3 text-ink align-top">
+                  <td key={col.key} className="px-5 py-3.5 align-middle text-ink">
                     {col.render ? col.render(row) : row[col.key]}
                   </td>
                 ))}

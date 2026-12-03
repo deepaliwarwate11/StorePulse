@@ -145,7 +145,7 @@ export default function MyRatingsPage() {
   return (
     <DashboardLayout title="My Ratings">
       <div className="space-y-5">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="glass-light flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center">
           <div className="w-full max-w-sm">
             <SearchBar
               id="my-ratings-search"

@@ -9,11 +9,15 @@ export default function Button({
   ...props
 }) {
   const variants = {
-    primary: 'bg-primary text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-primary/50',
-    secondary: 'bg-white text-ink border border-border hover:bg-slate-50',
-    navy: 'bg-navy text-white hover:bg-slate-800',
-    danger: 'bg-danger text-white hover:bg-red-700',
-    ghost: 'bg-transparent text-muted hover:text-ink hover:bg-slate-100',
+    primary:
+      'bg-primary text-white border border-primary shadow-sm hover:-translate-y-px hover:bg-primary-hover hover:border-primary-hover hover:shadow-md hover:shadow-primary/20 active:translate-y-0',
+    secondary:
+      'bg-surface text-ink border border-border shadow-sm hover:-translate-y-px hover:bg-sand/80 hover:border-primary/35 hover:text-navy hover:shadow active:translate-y-0',
+    navy: 'bg-navy text-white border border-navy shadow-sm hover:-translate-y-px hover:bg-wine hover:shadow-md active:translate-y-0',
+    danger:
+      'bg-danger text-white border border-danger shadow-sm hover:-translate-y-px hover:bg-red-800 hover:shadow-md active:translate-y-0',
+    ghost:
+      'bg-transparent text-muted border border-transparent hover:text-navy hover:bg-sand/70',
   };
 
   const sizes = {
@@ -26,7 +30,7 @@ export default function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 ease-out disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
       {loading && (

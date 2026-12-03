@@ -1,11 +1,12 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import ToastNotification from './components/common/ToastNotification';
-import LoadingSpinner from './components/common/LoadingSpinner';
-import { getDashboardPathByRole } from './utils/validators';
 
+import LandingPage from './pages/public/LandingPage';
+import AboutPage from './pages/public/AboutPage';
+import ContactPage from './pages/public/ContactPage';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import ChangePasswordPage from './pages/auth/ChangePasswordPage';
@@ -26,24 +27,15 @@ import MyRatingsPage from './pages/user/MyRatingsPage';
 import OwnerDashboardPage from './pages/owner/OwnerDashboardPage';
 import CustomerRatingsPage from './pages/owner/CustomerRatingsPage';
 
-function HomeRedirect() {
-  const { user, loading, isAuthenticated } = useAuth();
-  if (loading) {
-    return <LoadingSpinner fullScreen label="Loading StorePulse..." />;
-  }
-  if (!isAuthenticated || !user) {
-    return <Navigate to="/login" replace />;
-  }
-  return <Navigate to={getDashboardPathByRole(user.role)} replace />;
-}
-
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <ToastProvider>
           <Routes>
-            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />

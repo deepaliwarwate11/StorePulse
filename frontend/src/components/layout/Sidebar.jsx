@@ -10,6 +10,8 @@ import {
   LogOut,
   X,
 } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
+import RoleAvatar from '../common/RoleAvatar';
 
 const NAV_BY_ROLE = {
   ADMIN: [
@@ -31,60 +33,87 @@ const NAV_BY_ROLE = {
   ],
 };
 
-export default function Sidebar({ role, open, onClose, onLogout }) {
+const ROLE_WORKSPACE_LABELS = {
+  ADMIN: 'Administration',
+  USER: 'Customer Portal',
+  STORE_OWNER: 'Store Management',
+};
+
+export default function Sidebar({ user, role, open, onClose, onLogout }) {
   const items = NAV_BY_ROLE[role] || [];
+  const workspaceLabel = ROLE_WORKSPACE_LABELS[role] || 'Workspace';
 
   const navContent = (
-    <div className="flex h-full flex-col bg-navy text-slate-200">
-      <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-white">
-            <Star className="h-4 w-4 fill-star text-star" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight text-white">StorePulse</span>
-            <p className="text-[11px] leading-none text-slate-400">Rate. Discover. Improve.</p>
-          </div>
-        </div>
+    <div className="relative flex h-full flex-col overflow-hidden border-r border-border bg-sand/90 text-ink backdrop-blur-xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full opacity-20 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(124,29,54,0.45) 0%, transparent 70%)' }}
+      />
+
+      <div className="relative flex h-16 items-center justify-between border-b border-border px-5">
+        <BrandLogo />
         <button
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+          className="rounded p-1 text-muted hover:bg-white/70 hover:text-navy lg:hidden"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Main navigation">
-        {items.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-primary text-white'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`
-              }
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span>{item.label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      <div className="relative flex-1 overflow-y-auto px-3 py-5">
+        <p className="mb-2.5 px-3 text-[11px] font-bold uppercase tracking-wider text-muted">
+          {workspaceLabel}
+        </p>
+        <nav className="space-y-1.5" aria-label="Main navigation">
+          {items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `group flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                    isActive
+                      ? 'border-primary bg-primary text-white shadow-md shadow-primary/20'
+                      : 'border-transparent text-ink hover:translate-x-0.5 hover:border-border hover:bg-surface/90 hover:text-navy'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? 'text-amber-200' : 'text-primary/80 group-hover:text-primary'
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
 
-      <div className="border-t border-slate-800 p-3">
+      <div className="relative border-t border-border p-3">
+        {user && (
+          <div className="mb-2.5 flex items-center gap-2.5 rounded-lg border border-border bg-surface/85 px-3 py-2.5 shadow-sm">
+            <RoleAvatar role={user.role} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-navy">{user.name}</p>
+              <p className="truncate text-[11px] text-muted">{user.email}</p>
+            </div>
+          </div>
+        )}
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-surface/90 hover:text-primary"
         >
           <LogOut className="h-4 w-4 shrink-0" />
           <span>Logout</span>
@@ -95,14 +124,16 @@ export default function Sidebar({ role, open, onClose, onLogout }) {
 
   return (
     <>
-      {/* Desktop fixed sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{navContent}</aside>
 
-      {/* Mobile slide-over drawer */}
       {open && (
         <div className="fixed inset-0 z-40 flex lg:hidden" role="dialog" aria-modal="true">
-          <div className="fixed inset-0 bg-navy/60" onClick={onClose} aria-hidden="true" />
-          <aside className="relative z-10 w-64 max-w-[80vw]">{navContent}</aside>
+          <div
+            className="fixed inset-0 bg-navy/40 backdrop-blur-sm"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 w-64 max-w-[82vw]">{navContent}</aside>
         </div>
       )}
     </>

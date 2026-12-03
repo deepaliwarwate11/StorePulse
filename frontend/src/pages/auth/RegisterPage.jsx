@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Star } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { authService } from '../../services/endpoints';
@@ -13,9 +13,11 @@ import {
   validateName,
   validatePassword,
 } from '../../utils/validators';
+import BrandLogo from '../../components/common/BrandLogo';
 import Input from '../../components/common/Input';
 import Textarea from '../../components/common/Textarea';
 import PasswordInput from '../../components/common/PasswordInput';
+import PasswordRequirements from '../../components/forms/PasswordRequirements';
 import Button from '../../components/common/Button';
 
 export default function RegisterPage() {
@@ -99,41 +101,55 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-canvas px-4 py-10 sm:px-6">
-      <div className="mx-auto w-full max-w-lg">
-        <div className="mb-6 flex items-center justify-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-navy">
-            <Star className="h-5 w-5 fill-star text-star" />
-          </div>
-          <div>
-            <span className="text-lg font-bold text-navy">StorePulse</span>
-            <p className="text-xs text-muted">Rate. Discover. Improve.</p>
-          </div>
+    <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-canvas px-4 py-10 sm:px-6">
+      <div
+        aria-hidden="true"
+        className="animate-float-slow pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full opacity-30 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(166,52,80,0.35) 0%, transparent 70%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="animate-float-reverse pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full opacity-25 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(217,119,6,0.28) 0%, transparent 70%)' }}
+      />
+
+      <div className="relative mx-auto w-full max-w-xl space-y-6">
+        <div className="flex items-center justify-between">
+          <Link to="/" aria-label="Back to StorePulse Home">
+            <BrandLogo />
+          </Link>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Sign In
+          </Link>
         </div>
 
-        <div className="rounded-lg border border-border bg-white p-6 shadow-sm sm:p-8">
-          <div className="mb-6">
-            <h1 className="text-xl font-bold text-navy">Create Customer Account</h1>
+        <div className="glass-light rounded-xl p-6 sm:p-8">
+          <div className="border-b border-border pb-5">
+            <h1 className="text-xl font-bold tracking-tight text-navy">Create Customer Account</h1>
             <p className="mt-1 text-sm text-muted">
-              Register as a StorePulse customer to explore stores and submit ratings.
+              Register to browse verified stores and submit 1–5 star ratings.
             </p>
           </div>
 
           {formError && (
             <div
-              className="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger"
+              className="mt-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger"
               role="alert"
             >
               {formError}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <Input
               name="name"
               label="Full Name"
-              placeholder="Enter your full name (20-60 characters)"
-              hint="Must be between 20 and 60 characters."
+              placeholder="Enter your full name (20–60 characters)"
+              hint={`${form.name.trim().length}/60 characters (minimum 20 required)`}
               value={form.name}
               onChange={handleChange('name')}
               error={errors.name}
@@ -166,40 +182,45 @@ export default function RegisterPage() {
               required
             />
 
-            <PasswordInput
-              name="password"
-              label="Password"
-              placeholder="Create a secure password"
-              hint="8-16 characters, including at least 1 uppercase letter and 1 special character."
-              value={form.password}
-              onChange={handleChange('password')}
-              error={errors.password}
-              autoComplete="new-password"
-              required
-            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <PasswordInput
+                name="password"
+                label="Password"
+                placeholder="8–16 characters"
+                value={form.password}
+                onChange={handleChange('password')}
+                error={errors.password}
+                autoComplete="new-password"
+                required
+              />
 
-            <PasswordInput
-              name="confirmPassword"
-              label="Confirm Password"
-              placeholder="Re-enter your password"
-              value={form.confirmPassword}
-              onChange={handleChange('confirmPassword')}
-              error={errors.confirmPassword}
-              autoComplete="new-password"
-              required
-            />
+              <PasswordInput
+                name="confirmPassword"
+                label="Confirm Password"
+                placeholder="Re-enter password"
+                value={form.confirmPassword}
+                onChange={handleChange('confirmPassword')}
+                error={errors.confirmPassword}
+                autoComplete="new-password"
+                required
+              />
+            </div>
 
-            <Button type="submit" loading={submitting} className="w-full" size="lg">
-              {submitting ? 'Creating account...' : 'Register Account'}
-            </Button>
+            <PasswordRequirements password={form.password} />
+
+            <div className="pt-2">
+              <Button type="submit" loading={submitting} className="w-full" size="lg">
+                {submitting ? 'Creating account...' : 'Create Customer Account'}
+              </Button>
+            </div>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted">
+          <div className="mt-6 border-t border-border pt-5 text-center text-sm text-muted">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-primary hover:underline">
+            <Link to="/login" className="font-semibold text-primary hover:underline">
               Sign in
             </Link>
-          </p>
+          </div>
         </div>
       </div>
     </div>

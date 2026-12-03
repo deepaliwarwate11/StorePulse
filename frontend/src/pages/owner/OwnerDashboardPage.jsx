@@ -7,6 +7,7 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
 import Button from '../../components/common/Button';
+import StarRating from '../../components/ratings/StarRating';
 import { ownerService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
 import { formatRating } from '../../utils/validators';
@@ -47,20 +48,22 @@ export default function OwnerDashboardPage() {
         />
       ) : (
         <div className="space-y-6">
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="glass-light overflow-hidden rounded-xl">
+            <div className="border-b border-border/80 bg-sand/60 px-6 py-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                Assigned Store Profile
+              </p>
+            </div>
+            <div className="flex flex-wrap items-start justify-between gap-4 p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                  Assigned Store
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-navy">{data.store.name}</h2>
-                <div className="mt-3 space-y-1.5 text-sm text-muted">
+                <h2 className="text-xl font-bold tracking-tight text-navy">{data.store.name}</h2>
+                <div className="mt-3 space-y-2 text-sm text-muted">
                   <p className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-slate-400" />
+                    <Mail className="h-4 w-4 text-primary/65" />
                     <span>{data.store.email}</span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary/65" />
                     <span>{data.store.address}</span>
                   </p>
                 </div>
@@ -75,11 +78,16 @@ export default function OwnerDashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <StatCard
               title="Average Store Rating"
               value={formatRating(data.store.averageRating)}
               icon={Star}
+              badge={
+                data.store.averageRating !== null ? (
+                  <StarRating value={data.store.averageRating} size="sm" />
+                ) : null
+              }
               subtitle={
                 data.store.averageRating === null
                   ? 'Your store has not received ratings yet'

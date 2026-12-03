@@ -17,7 +17,7 @@ export default function ToastNotification() {
           <div
             key={toast.id}
             role="status"
-            className={`flex items-start gap-3 rounded-lg border bg-white p-4 shadow-md ${
+            className={`flex items-start gap-3 rounded-xl border bg-white/90 p-4 shadow-lg backdrop-blur-md ${
               isError ? 'border-red-200' : 'border-emerald-200'
             }`}
           >

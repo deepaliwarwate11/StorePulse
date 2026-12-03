@@ -137,13 +137,23 @@ export default function ManageStoresPage() {
     },
   ];
 
+  const activeFilterCount =
+    [filters.name, filters.email, filters.address, filters.owner].filter((v) => v.trim()).length;
+
   return (
     <DashboardLayout title="Manage Stores">
       <div className="space-y-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-sm text-muted">
-            Search, sort, and review registered stores and their assigned owners.
-          </p>
+          <div className="flex items-center gap-2.5">
+            <p className="text-sm text-muted">
+              Search, sort, and review registered stores and their assigned owners.
+            </p>
+            {activeFilterCount > 0 && (
+              <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                {activeFilterCount} active {activeFilterCount === 1 ? 'filter' : 'filters'}
+              </span>
+            )}
+          </div>
           <Link to="/admin/stores/new">
             <Button>
               <PlusSquare className="h-4 w-4" />
@@ -152,7 +162,7 @@ export default function ManageStoresPage() {
           </Link>
         </div>
 
-        <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+        <div className="glass-light rounded-xl p-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Input
               name="filter-store-name"

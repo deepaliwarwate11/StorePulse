@@ -1,7 +1,7 @@
 const ROLE_STYLES = {
-  ADMIN: 'bg-navy/10 text-navy border-navy/20',
-  STORE_OWNER: 'bg-blue-50 text-primary border-blue-200',
-  USER: 'bg-slate-100 text-slate-700 border-slate-200',
+  ADMIN: 'bg-navy text-canvas border-navy',
+  STORE_OWNER: 'bg-amber-50 text-amber-900 border-amber-300',
+  USER: 'bg-rose-50 text-primary border-rose-200',
 };
 
 const ROLE_LABELS = {
@@ -16,7 +16,7 @@ export default function RoleBadge({ role }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${style}`}
+      className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${style}`}
     >
       {label}
     </span>

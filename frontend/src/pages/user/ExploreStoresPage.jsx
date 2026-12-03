@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MapPin, RotateCcw, Star } from 'lucide-react';
+import { MapPin, RotateCcw, Star, Pencil } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import Input from '../../components/common/Input';
 import Select from '../../components/common/Select';
@@ -92,7 +92,7 @@ export default function ExploreStoresPage() {
     <DashboardLayout title="Explore Stores">
       <div className="space-y-6">
         {/* Search & Sort Controls */}
-        <div className="rounded-lg border border-border bg-white p-4 shadow-sm">
+        <div className="glass-light rounded-xl p-5">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Input
               name="search-store-name"
@@ -166,24 +166,54 @@ export default function ExploreStoresPage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {pagination && (
+              <div className="flex items-center justify-between text-xs text-muted">
+                <p className="tabular-nums">
+                  Showing <span className="font-semibold text-ink">{stores.length}</span> of{' '}
+                  <span className="font-semibold text-ink">{pagination.totalRecords}</span>{' '}
+                  registered stores
+                </p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {stores.map((store) => {
                 const hasRated = Boolean(store.userRating);
                 return (
                   <article
                     key={store.id}
-                    className="flex flex-col justify-between rounded-lg border border-border bg-white p-5 shadow-sm"
+                    className="glass-light group relative flex flex-col justify-between overflow-hidden rounded-xl transition-all duration-200 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-navy/5"
                   >
-                    <div className="space-y-3">
-                      <div>
-                        <h2 className="text-base font-semibold text-navy">{store.name}</h2>
-                        <p className="mt-1 flex items-start gap-1.5 text-xs text-muted">
-                          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                          <span>{store.address}</span>
-                        </p>
+                    <div
+                      className={`h-1 w-full ${
+                        hasRated
+                          ? 'bg-gradient-to-r from-primary to-roseaccent'
+                          : 'bg-gradient-to-r from-amber-400 to-star'
+                      }`}
+                    />
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <h2 className="text-base font-semibold leading-snug text-navy">
+                          {store.name}
+                        </h2>
+                        {store.averageRating !== null ? (
+                          <span className="tabular-nums inline-flex shrink-0 items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                            <Star className="h-3.5 w-3.5 fill-star text-star" />
+                            {formatRating(store.averageRating)}
+                          </span>
+                        ) : (
+                          <span className="shrink-0 rounded border border-border bg-sand px-2 py-0.5 text-[11px] font-medium text-muted">
+                            Unrated
+                          </span>
+                        )}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 rounded-md bg-slate-50 p-3">
+                      <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-muted">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary/65" />
+                        <span>{store.address}</span>
+                      </p>
+
+                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-md border border-border bg-sand/60 p-3">
                         <div>
                           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                             Overall Rating
@@ -191,24 +221,26 @@ export default function ExploreStoresPage() {
                           {store.averageRating === null ? (
                             <p className="mt-1 text-xs italic text-muted">Not rated yet</p>
                           ) : (
-                            <div className="mt-1 flex items-center gap-1.5">
-                              <Star className="h-4 w-4 fill-star text-star" />
+                            <div className="tabular-nums mt-1 flex items-baseline gap-1.5">
                               <span className="text-sm font-bold text-navy">
                                 {formatRating(store.averageRating)}
                               </span>
-                              <span className="text-xs text-muted">({store.totalRatings})</span>
+                              <span className="text-xs text-muted">
+                                ({store.totalRatings}{' '}
+                                {store.totalRatings === 1 ? 'rating' : 'ratings'})
+                              </span>
                             </div>
                           )}
                         </div>
 
-                        <div>
+                        <div className="border-l border-border pl-3">
                           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                             Your Rating
                           </p>
                           {hasRated ? (
                             <div className="mt-1 flex items-center gap-1.5">
                               <StarRating value={store.userRating} size="sm" />
-                              <span className="text-xs font-semibold text-ink">
+                              <span className="tabular-nums text-xs font-semibold text-ink">
                                 {store.userRating}/5
                               </span>
                             </div>
@@ -219,13 +251,23 @@ export default function ExploreStoresPage() {
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-2">
+                    <div className="border-t border-border bg-sand/40 px-5 py-3.5">
                       <Button
                         variant={hasRated ? 'secondary' : 'primary'}
                         className="w-full"
                         onClick={() => setActiveStore(store)}
                       >
-                        {hasRated ? 'Modify Rating' : 'Submit Rating'}
+                        {hasRated ? (
+                          <>
+                            <Pencil className="h-3.5 w-3.5" />
+                            Modify Rating
+                          </>
+                        ) : (
+                          <>
+                            <Star className="h-3.5 w-3.5" />
+                            Submit Rating
+                          </>
+                        )}
                       </Button>
                     </div>
                   </article>
@@ -234,7 +276,7 @@ export default function ExploreStoresPage() {
             </div>
 
             {pagination && pagination.totalPages > 1 && (
-              <div className="overflow-hidden rounded-lg border border-border bg-white shadow-sm">
+              <div className="glass-light overflow-hidden rounded-xl">
                 <Pagination
                   page={pagination.page}
                   totalPages={pagination.totalPages}

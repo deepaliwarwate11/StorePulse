@@ -6,6 +6,7 @@ import SearchBar from '../../components/tables/SearchBar';
 import Button from '../../components/common/Button';
 import EmptyState from '../../components/common/EmptyState';
 import StarRating from '../../components/ratings/StarRating';
+import RoleAvatar from '../../components/common/RoleAvatar';
 import { ownerService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
 import { useDebounce } from '../../hooks/useDebounce';
@@ -64,6 +65,12 @@ export default function CustomerRatingsPage() {
       label: 'Customer Name',
       sortable: true,
       sortKey: 'customer_name',
+      render: (row) => (
+        <div className="flex items-center gap-2.5">
+          <RoleAvatar role="USER" size="xs" />
+          <span className="font-medium text-ink">{row.customerName}</span>
+        </div>
+      ),
     },
     {
       key: 'rating',
@@ -103,7 +110,7 @@ export default function CustomerRatingsPage() {
         />
       ) : (
         <div className="space-y-5">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="glass-light flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center">
             <div>
               {storeName && (
                 <p className="text-sm text-muted">

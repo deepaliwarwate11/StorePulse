@@ -27,7 +27,7 @@ export default function PasswordInput({
           type={visible ? 'text' : 'password'}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className={`w-full rounded-md border bg-white py-2 pl-3 pr-10 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+          className={`w-full rounded-md border bg-surface py-2 pl-3 pr-10 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
             error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border'
           } ${className}`}
           {...props}

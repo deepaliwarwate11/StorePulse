@@ -20,7 +20,7 @@ export default function Input({
         id={inputId}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${inputId}-error` : undefined}
-        className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-slate-50 disabled:text-muted ${
+        className={`w-full rounded-md border bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-sand/60 disabled:text-muted ${
           error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border'
         } ${className}`}
         {...props}

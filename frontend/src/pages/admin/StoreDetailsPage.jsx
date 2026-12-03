@@ -47,22 +47,25 @@ export default function StoreDetailsPage() {
         ) : error ? (
           <ErrorState message={error} onRetry={fetchStore} />
         ) : store ? (
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
+          <div className="glass-light overflow-hidden rounded-xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-sand/60 px-6 py-4">
               <div>
-                <h2 className="text-lg font-bold text-navy">{store.name}</h2>
-                <p className="text-sm text-muted">{store.email}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  Store Record
+                </p>
+                <h2 className="mt-0.5 text-lg font-bold text-navy">{store.name}</h2>
+                <p className="text-xs text-muted">{store.email}</p>
               </div>
-              <div className="flex items-center gap-2 rounded-md border border-border bg-slate-50 px-3 py-1.5">
+              <div className="tabular-nums flex items-center gap-2 rounded-md border border-border bg-white px-3.5 py-2 shadow-sm">
                 <Star className="h-4 w-4 fill-star text-star" />
-                <span className="text-sm font-semibold text-navy">
+                <span className="text-sm font-bold text-navy">
                   {formatRating(store.averageRating)}
                 </span>
                 <span className="text-xs text-muted">({store.totalRatings} ratings)</span>
               </div>
             </div>
 
-            <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Store Address
@@ -73,7 +76,7 @@ export default function StoreDetailsPage() {
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Assigned Store Owner
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-ink">
+                <dd className="mt-1 text-sm font-semibold text-ink">
                   <Link
                     to={`/admin/users/${store.ownerId}`}
                     className="text-primary hover:underline"
