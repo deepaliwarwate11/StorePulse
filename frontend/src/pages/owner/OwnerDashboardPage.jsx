@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Store, Star, Users, Mail, MapPin, ArrowRight } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import StatCard from '../../components/common/StatCard';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { OwnerDashboardSkeleton } from '../../components/common/Skeleton';
 import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
 import Button from '../../components/common/Button';
@@ -37,7 +37,7 @@ export default function OwnerDashboardPage() {
   return (
     <DashboardLayout title="Store Owner Dashboard">
       {loading ? (
-        <LoadingSpinner label="Loading your store overview..." />
+        <OwnerDashboardSkeleton />
       ) : error ? (
         <ErrorState message={error} onRetry={fetchDashboard} />
       ) : !data?.hasStore ? (

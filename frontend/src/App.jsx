@@ -7,8 +7,7 @@ import ToastNotification from './components/common/ToastNotification';
 import LandingPage from './pages/public/LandingPage';
 import AboutPage from './pages/public/AboutPage';
 import ContactPage from './pages/public/ContactPage';
-import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
+import AuthPortalPage from './pages/auth/AuthPortalPage';
 import ChangePasswordPage from './pages/auth/ChangePasswordPage';
 import UnauthorizedPage from './pages/auth/UnauthorizedPage';
 import NotFoundPage from './pages/auth/NotFoundPage';
@@ -36,8 +35,10 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+            <Route element={<AuthPortalPage />}>
+              <Route path="/login" element={null} />
+              <Route path="/register" element={null} />
+            </Route>
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
             {/* Change Password for authenticated users (Normal User & Store Owner, and Admin if navigated directly) */}

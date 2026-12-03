@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { getDashboardPathByRole } from '../../utils/validators';
 import BrandLogo from '../common/BrandLogo';
 import Button from '../common/Button';
+import { Skeleton } from '../common/Skeleton';
 
 export default function PublicLayout({ children }) {
   const { user, isAuthenticated, loading } = useAuth();
@@ -74,7 +75,12 @@ export default function PublicLayout({ children }) {
             <span className="h-5 w-px bg-border" aria-hidden="true" />
 
             <div className="flex items-center gap-2.5">
-              {!loading && isAuthenticated && user ? (
+              {loading ? (
+                <div className="flex items-center gap-2.5">
+                  <Skeleton className="h-9 w-20 rounded-lg" />
+                  <Skeleton className="h-9 w-28 rounded-lg" />
+                </div>
+              ) : isAuthenticated && user ? (
                 <Link to={dashboardPath}>
                   <Button size="md">
                     Go to Dashboard

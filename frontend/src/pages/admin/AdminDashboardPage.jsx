@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Users, Store, Star, UserPlus, PlusSquare, ArrowRight } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import StatCard from '../../components/common/StatCard';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { AdminDashboardSkeleton } from '../../components/common/Skeleton';
 import ErrorState from '../../components/common/ErrorState';
 import { adminService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
   return (
     <DashboardLayout title="Administrator Dashboard">
       {loading ? (
-        <LoadingSpinner label="Loading platform statistics..." />
+        <AdminDashboardSkeleton />
       ) : error ? (
         <ErrorState message={error} onRetry={loadStats} />
       ) : (

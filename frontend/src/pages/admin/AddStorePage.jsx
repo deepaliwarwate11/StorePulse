@@ -6,7 +6,7 @@ import Input from '../../components/common/Input';
 import Textarea from '../../components/common/Textarea';
 import Select from '../../components/common/Select';
 import Button from '../../components/common/Button';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { FormSkeleton } from '../../components/common/Skeleton';
 import { adminService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -104,7 +104,7 @@ export default function AddStorePage() {
           <div className="p-6">
 
           {loadingOwners ? (
-            <LoadingSpinner label="Checking available store owners..." />
+            <FormSkeleton />
           ) : (
             <>
               {owners.length === 0 && (

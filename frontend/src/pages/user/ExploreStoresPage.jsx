@@ -4,7 +4,7 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 import Input from '../../components/common/Input';
 import Select from '../../components/common/Select';
 import Button from '../../components/common/Button';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { StoreGridSkeleton } from '../../components/common/Skeleton';
 import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
 import Pagination from '../../components/tables/Pagination';
@@ -151,7 +151,7 @@ export default function ExploreStoresPage() {
 
         {/* Store Cards */}
         {loading ? (
-          <LoadingSpinner label="Loading registered stores..." />
+          <StoreGridSkeleton count={6} />
         ) : error ? (
           <ErrorState message={error} onRetry={fetchStores} />
         ) : stores.length === 0 ? (

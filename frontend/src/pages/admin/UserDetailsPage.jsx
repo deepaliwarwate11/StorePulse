@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Store, Star } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { DetailsCardSkeleton } from '../../components/common/Skeleton';
 import ErrorState from '../../components/common/ErrorState';
 import RoleBadge from '../../components/common/RoleBadge';
 import RoleAvatar from '../../components/common/RoleAvatar';
@@ -45,7 +45,7 @@ export default function UserDetailsPage() {
         </Link>
 
         {loading ? (
-          <LoadingSpinner label="Loading user details..." />
+          <DetailsCardSkeleton withSecondaryCard withAvatar />
         ) : error ? (
           <ErrorState message={error} onRetry={fetchUser} />
         ) : user ? (

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Star } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
-import LoadingSpinner from '../../components/common/LoadingSpinner';
+import { DetailsCardSkeleton } from '../../components/common/Skeleton';
 import ErrorState from '../../components/common/ErrorState';
 import { adminService } from '../../services/endpoints';
 import { extractApiError } from '../../services/api';
@@ -43,7 +43,7 @@ export default function StoreDetailsPage() {
         </Link>
 
         {loading ? (
-          <LoadingSpinner label="Loading store details..." />
+          <DetailsCardSkeleton />
         ) : error ? (
           <ErrorState message={error} onRetry={fetchStore} />
         ) : store ? (

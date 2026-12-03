@@ -13,6 +13,7 @@ import { getDashboardPathByRole } from '../../utils/validators';
 import PublicLayout from '../../components/layout/PublicLayout';
 import RoleAvatar from '../../components/common/RoleAvatar';
 import Button from '../../components/common/Button';
+import { Skeleton } from '../../components/common/Skeleton';
 
 const PREVIEW_TABS = [
   { id: 'USER', label: 'Customer' },
@@ -183,7 +184,12 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              {!loading && isAuthenticated && user ? (
+              {loading ? (
+                <div className="flex items-center gap-3.5">
+                  <Skeleton className="h-11 w-44 rounded-lg" />
+                  <Skeleton className="h-11 w-48 rounded-lg" />
+                </div>
+              ) : isAuthenticated && user ? (
                 <Link to={dashboardPath}>
                   <Button size="lg" className="shadow-lg shadow-primary/25">
                     Open Your Dashboard

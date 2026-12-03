@@ -1,4 +1,4 @@
-import LoadingSpinner from '../common/LoadingSpinner';
+import { TableSkeleton } from '../common/Skeleton';
 import EmptyState from '../common/EmptyState';
 import ErrorState from '../common/ErrorState';
 import SortableHeader from './SortableHeader';
@@ -20,11 +20,7 @@ export default function DataTable({
   emptyAction,
 }) {
   if (loading) {
-    return (
-      <div className="glass-light rounded-xl">
-        <LoadingSpinner label="Loading table data..." />
-      </div>
-    );
+    return <TableSkeleton columns={columns.length} />;
   }
 
   if (error) {
